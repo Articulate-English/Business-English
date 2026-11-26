@@ -20,6 +20,7 @@
 &nbsp; <strong>Full series (12 lessons)</strong> <span class="price" id="g-coll"></span></p>
 <p><a class="btn primary" id="g-paypal" href="#" rel="noopener">Pay with PayPal</a></p>
 <p class="note" id="g-paypal-empty" hidden>PayPal is not configured. Email hello@articulate.ee to arrange payment.</p>
+<p class="note">Your access link is a convenience link: anyone who has it can open that lesson. Keep it private.</p>
 <p class="note"><strong>After paying:</strong> email your receipt and the lesson name to
 <a href="mailto:hello@articulate.ee">hello@articulate.ee</a>. We will send your personal access link.
 Payments are checked manually — there is no instant unlock.</p>
@@ -46,7 +47,7 @@ SWIFT/BIC: <code id="g-swift"></code><br>Reference: <code id="g-ref"></code></p>
   txt('g-swift',b.swift||'—');txt('g-ref',b.reference||'—');
   var a=document.getElementById('g-paypal'), note=document.getElementById('g-paypal-empty');
   if(C.paypalUrl && C.paypalLink){a.href=C.paypalLink(p.single,cur);a.target='_blank';}
-  else {a.hidden=true;note.hidden=false;}
+  else {a.style.display='none';note.hidden=false;}
 })();
 </script>
 </body>
