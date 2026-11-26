@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src https: data:; style-src 'self' 'unsafe-inline'; font-src https:; script-src 'self'; connect-src 'self'; media-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unlock this lesson — Articulate English</title>
+<link rel="stylesheet" href="gate.css">
+</head>
+<body>
+<main>
+<p><a href="index.html">← All lessons</a></p>
+<section class="hero">
+<span class="badge">Part of the Business English series</span>
+<h1 id="g-title">Unlock this lesson</h1>
+<p class="lede" id="g-meta"></p>
+</section>
+<div class="box">
+<p><strong>One lesson</strong> <span class="price" id="g-single"></span>
+&nbsp; <strong>Full series (12 lessons)</strong> <span class="price" id="g-coll"></span></p>
+<p><a class="btn primary" id="g-paypal" href="#" rel="noopener">Pay with PayPal</a></p>
+<p class="note" id="g-paypal-empty" hidden>PayPal is not configured. Email hello@articulate.ee to arrange payment.</p>
+<p class="note"><strong>After paying:</strong> email your receipt and the lesson name to
+<a href="mailto:hello@articulate.ee">hello@articulate.ee</a>. We will send your personal access link.
+Payments are checked manually — there is no instant unlock.</p>
+</div>
+<h2>Wise bank transfer (EUR)</h2>
+<div class="box">
+<p>Account: <code id="g-name"></code><br>IBAN: <code id="g-iban"></code><br>
+SWIFT/BIC: <code id="g-swift"></code><br>Reference: <code id="g-ref"></code></p>
+</div>
+</main>
+<script src="site-config.js"></script>
+<script>
+(function(){
+  var C=window.BE_CONFIG||{}, q=new URLSearchParams(location.search),
+      slug=q.get('deck')||'', d=C.deck?C.deck(slug):null;
+  var cur=/[?&]cur=EUR/.test(location.search)?'EUR':'USD';
+  var p=(C.prices||{})[cur]||{single:24,collection:75};
+  function txt(id,v){var e=document.getElementById(id);if(e)e.textContent=v;}
+  txt('g-title',d?d.title:'This lesson'); txt('g-meta',d?d.meta:'');
+  txt('g-single',(cur==='EUR'?'€':'$')+p.single);
+  txt('g-coll',(cur==='EUR'?'€':'$')+p.collection);
+  var b=C.bankDetails||{};
+  txt('g-name',b.name||'—');txt('g-iban',b.iban||'—');
+  txt('g-swift',b.swift||'—');txt('g-ref',b.reference||'—');
+  var a=document.getElementById('g-paypal'), note=document.getElementById('g-paypal-empty');
+  if(C.paypalUrl && C.paypalLink){a.href=C.paypalLink(p.single,cur);a.target='_blank';}
+  else {a.hidden=true;note.hidden=false;}
+})();
+</script>
+</body>
+</html>
